@@ -10,9 +10,19 @@ root='https://jarretaorcutt.github.io/'
 pages={node.text for node in ET.parse('sitemap.xml').iter() if node.tag.endswith('loc')}
 assert root+'ai-classes/' in pages
 sections={}
+titles=set()
+inbound={url:set() for url in pages}
+guides=json.loads(Path('.github/guides.json').read_text(encoding='utf8'))
+inquiries=(Path('ai-tutoring')/'index.html').read_text(encoding='utf8')
+for guide in guides:
+    assert f'data-topic="{guide[0]}" value="{html.escape(guide[11])}"' in inquiries
 for url in sorted(pages):
     path=Path(url.removeprefix(root))/'index.html'
     source=path.read_text(encoding='utf8')
+    title=re.search('<title>(.+?)</title>',source).group(1)
+    assert title not in titles and len(re.findall(r'<h1[ >]',source))==1,path
+    titles.add(title)
+    assert 'href="/ai-tutoring/' in source, path
     assert f'rel="canonical" href="{url}"' in source, path
     assert 'href="/ai-classes/"' in source, path
     for data in re.findall(r'<script type="application/ld\+json">(.*?)</script>',source):
@@ -20,6 +30,9 @@ for url in sorted(pages):
     for link in re.findall(r'(?:href|src)="([^"]+)"',source):
         if link.startswith(('http','mailto:','tel:')): continue
         dest=urlsplit(urljoin(url,link))
+        target=root+dest.path.lstrip('/')
+        if target in inbound and target!=url:
+            inbound[target].add(url)
         file=Path(dest.path.lstrip('/'))
         if file.is_dir(): file=file/'index.html'
         assert file.is_file(), (path,link)
@@ -28,6 +41,8 @@ for url in sorted(pages):
     for code,target in re.findall('data-section="([0-9]+)" href="([^"]+)"',source):
         sections[code]=html.unescape(target)
 
+for url, sources in inbound.items():
+    assert len(sources)>=2, (url, sources)
 for code,url in sections.items():
     assert url.startswith('https://truckee.augusoft.net/connect/ClassInfo/ClassInformation?int_class_id='+code+'&')
     try:

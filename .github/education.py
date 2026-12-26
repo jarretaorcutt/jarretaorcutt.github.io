@@ -54,6 +54,11 @@ template = Path('projects/index.html').read_text(encoding='utf8')
 footer = template[template.index('<footer>'):]
 header = template[template.index('<header'):template.index('</header>')+9].replace('../','/').replace('href="./" aria-current="page"','href="/projects/"')
 fonts = template[template.index('<link rel="preconnect"'):template.index('<link rel="stylesheet" href="../assets')]
+guides=json.loads(Path('.github/guides.json').read_text(encoding='utf8'))
+guide_routes=[private+g[0]+'/' for g in guides]
+topics='<section id="topics"><h2>What would you like to work on?</h2><div class="topics">'+''.join(
+    f'<a href="/{private}{g[0]}/"><strong>{g[2]} →</strong><span>{g[4]}</span></a>' for g in guides)+'</div></section>'
+choices=''.join(f'<label><input type="radio" name="topic" data-topic="{g[0]}" value="{escape(g[11])}" {"checked" if i==0 else ""}>{g[2]}</label>' for i,g in enumerate(guides))
 def page(path,title,desc,label,heading,intro,content):
     dest=Path(path)
     dest.mkdir(parents=True,exist_ok=True)
@@ -61,9 +66,13 @@ def page(path,title,desc,label,heading,intro,content):
     crumbs=[('Jarret Orcutt',base)]
     if path in (detail,job):
         crumbs.append(('AI classes',base+hub))
+    if path in guide_routes:
+        crumbs.append(('AI tutoring',base+private))
     crumbs.append((heading,url))
     graph=[{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':u} for i,(n,u) in enumerate(crumbs,1)]},
            {'@type':'WebPage','url':url,'name':title,'author':person,'description':desc}]
+    if path in guide_routes:
+        graph[1].update({'@type':'Article','headline':heading,'mainEntityOfPage':url,'image':base+'assets/ai-private.png'})
     if path==private:
         graph.append({'@type':'Service','name':heading,'url':url,'provider':person,
                       'serviceType':['Private AI tutoring','AI consulting'],'description':desc})
@@ -73,8 +82,10 @@ def page(path,title,desc,label,heading,intro,content):
         graph[1]['about']={'@id':base+detail+'#course','@type':'Course','name':course,'url':base+detail}
     data=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     nav=header.replace('href="/ai-classes/"','href="/ai-classes/" aria-current="page"') if path==hub else header
+    if path==private:
+        nav=nav.replace('href="/ai-tutoring/"','href="/ai-tutoring/" aria-current="page"')
     trail=' / '.join(f'<a href="{u}">{n}</a>' for n,u in crumbs[:-1])
-    crosslink = '<p>Prefer individual help? <a href="/ai-tutoring/">Explore private AI tutoring and consulting with Jarret.</a></p>' if path not in (private,hub) else ''
+    crosslink = '<p>Prefer individual help? <a href="/ai-tutoring/">Explore private AI tutoring and consulting with Jarret.</a></p>' if path not in (private,hub) and path not in guide_routes else ''
     html=f"""<!doctype html>
 <html lang="en">
 <head>
@@ -109,7 +120,7 @@ def page(path,title,desc,label,heading,intro,content):
 <p class="trail">{trail} / {heading}</p>
 </main>
 {footer}"""
-    if path==private:
+    if path==private or path in guide_routes:
         html=html.replace('ai-class.png','ai-private.png').replace('Jarret Orcutt, applied AI classes in Reno and online','Private AI tutoring and consulting with Jarret Orcutt')
     (dest/'index.html').write_text(html,encoding='utf8')
 
@@ -118,7 +129,7 @@ page(hub,'AI Classes in Reno, NV and Online | Jarret Orcutt',
      'Jarret Orcutt · Reno, Nevada','AI classes in Reno and online',
      """<p>I prefer working one on one when you have a specific project in mind. For a group setting, I also teach a Saturday class open to the community through Truckee Meadows Community College.</p>
 <div class="btns"><a class="btn hot" href="/ai-tutoring/">Private tutoring and consulting</a><a class="btn" href="#dates">TMCC dates and registration</a></div>""",
-     f"""<section><h2>{course}</h2><p>A six-hour TMCC EPIC class for people who have already used an AI tool and want to build a repeatable process. Both formats cover the same material. <a href="/{detail}">See what you’ll build and what to bring.</a></p></section>
+     f"""<section><h2>Who teaches AI in Reno?</h2><p>I’m Jarret Orcutt. I teach through EPIC, the community education program at Truckee Meadows Community College. If you’re opening ChatGPT for the first time, start with <a href="/ai-tutoring/chatgpt-for-beginners/">a beginner exercise</a>. If you’ve used AI and want to build a reusable project, choose a group session below.</p><h2>{course}</h2><p>A six-hour TMCC EPIC class for people who have already used an AI tool and want to build a repeatable process. Both formats cover the same material. <a href="/{detail}">See what you’ll build and what to bring.</a></p></section>
 {dates}
 <div class="pair"><section><h2>Meet your instructor</h2><p>I’m Jarret Orcutt. At TMCC, I work with people moving from education into employment. I also build tools like <a href="https://fair-hire-radar.netlify.app/">Fair Hire Radar</a>. My starting question in class is simple. Which part of your work takes longer than it should?</p>
 <p><a href="/cv/">Read my CV</a> · <a href="/projects/">Explore my projects</a></p>
@@ -180,25 +191,43 @@ page(private,'Private AI Tutoring and Consulting in Reno, NV | Jarret Orcutt',
      'Work one on one with Jarret Orcutt, a Reno-based AI instructor. Get help with ChatGPT, custom GPTs, research and practical workflows for your own projects.',
      'Jarret Orcutt · Reno, Nevada','Private AI tutoring and consulting',
      """<p>One on one is my favorite way to teach. Bring me something you’ve been trying to do, show me where you get stuck, and we’ll work through it together.</p>
-<div class="btns"><a class="btn hot" href="https://www.linkedin.com/in/jarret-orcutt/">Contact me on LinkedIn ↗</a><a class="btn" href="#start">Plan a first conversation</a></div>""",
-     """<div class="pair"><section><h2>Learn a skill</h2><p>If you’re new to AI, we can start with the first question you want to ask. If you’re already using ChatGPT, we can look at a prompt that keeps going wrong and figure out why.</p><p>For example, bring two drafts of an email. We can identify what sounds like you, write instructions to keep that voice and test them on a third example.</p></section>
+<div class="btns"><a class="btn hot" href="https://www.linkedin.com/in/jarret-orcutt/">Contact me on LinkedIn ↗</a><a class="btn" href="#topics">Choose a topic</a></div>""",
+     f"""{topics}<div class="pair"><section><h2>Learn a skill</h2><p>If you’re new to AI, we can start with the first question you want to ask. If you’re already using ChatGPT, we can look at a prompt that keeps going wrong and figure out why.</p><p>For example, bring two drafts of an email. We can identify what sounds like you, write instructions to keep that voice and test them on a third example.</p></section>
 <section><h2>Work through a project</h2><p>For consulting, start with a task that eats up your week. We can map the steps, decide where AI would help and build a way to check the result.</p><p>For example, we could turn meeting notes into a weekly project update that flags missing dates and leaves decisions with you. <a href="/ai-demos/">Try the exercise.</a></p></section></div>
 <section class="tint" id="start"><div class="label">Getting started</div><h2>What do you want to do?</h2>
 <p>Choose a starting point to draft a message. Copy it, add a sentence about your goal and send it to me on LinkedIn. Leave out private documents and client information.</p>
 <form id="interest"><fieldset><legend>I’d like help with</legend>
-<label><input type="radio" name="topic" checked value="getting comfortable using AI for the first time">My first steps with AI</label>
-<label><input type="radio" name="topic" value="getting more consistent answers from ChatGPT or a custom GPT">A prompt or custom GPT</label>
-<label><input type="radio" name="topic" value="designing and testing a workflow for a recurring task">A project or workflow</label></fieldset></form>
+{choices}</fieldset></form>
 <output aria-live="polite" id="message">Hi Jarret, I’m interested in working one on one. Could we discuss my project, your availability and rates?</output>
 <div class="btns"><button class="btn dark" id="draft" hidden>Copy message</button><a class="btn hot" href="https://www.linkedin.com/in/jarret-orcutt/">Open my LinkedIn profile ↗</a></div><span id="copied" role="status"></span></section>
 <section><h2>Prefer a group class?</h2><p>I offer private tutoring and consulting independently. TMCC handles its own classes, tuition and registration.</p>
 <a href="/ai-classes/#dates">Compare the online and Reno classes at TMCC</a> · <a href="/projects/">Explore my projects</a> · <a href="/cv/">Read my CV</a></section>""")
 
+for slug,title,heading,lead,example,scenario,issue,tip,prompt,test,help_text,topic,reference,reference_label,related in guides:
+    adjacent=next(g[2] for g in guides if g[0]==related)
+    inquiry=f'/{private}?topic={slug}#start'
+    page(private+slug+'/',title+' | Jarret Orcutt',lead,
+        'Jarret Orcutt · One-on-one AI help · Reno, NV',heading,
+        f"""<p>{lead}</p><div class="btns"><a class="btn hot" href="{inquiry}">Ask about private help</a>
+        <a class="btn" href="#exercise">Try it yourself</a></div>""",
+        f"""<div class="pair" id="exercise"><section><h2>{example}</h2><p>{scenario}</p></section>
+        <section><h2>{issue}</h2><p>{tip}</p></section></div>
+        <section class="tint"><div class="label">A prompt to try with the example</div>
+        <p id="example-prompt">{prompt}</p>
+        <button type="button" id="copy-example" class="btn dark" hidden>Copy example and prompt</button>
+        <span role="status" id="example-status"></span><p><strong>Check the result.</strong> {test}</p></section>
+        <section><h2>How I can help you one on one</h2><p>{help_text}</p>
+        <p><a class="btn hot" href="{inquiry}">Plan a session with Jarret</a></p>
+        <p>Private work is independent of TMCC. Prefer a group? <a href="/ai-classes/#dates">See my TMCC class dates and tuition.</a></p></section>
+        <section><h2>Keep exploring</h2><ul><li><a href="{reference}">{reference_label}</a></li>
+        <li><a href="/{private}{related}/">{adjacent}</a></li>
+        <li><a href="/ai-tutoring/#topics">Compare all tutoring topics</a></li></ul></section>""")
+
 # Include only published portfolio directories. Project sites maintain their own maps.
 namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('',namespace)
 root=ET.Element('urlset',xmlns=namespace)
-for route in ['', 'about/', 'projects/', 'talks/', 'cv/',hub,detail,job,demo,private]:
+for route in ['', 'about/', 'projects/', 'talks/', 'cv/',hub,detail,job,demo,private,*guide_routes]:
     assert Path(route+'index.html').exists()
     ET.SubElement(ET.SubElement(root,'url'),'loc').text=base+route
 ET.indent(root)

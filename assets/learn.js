@@ -51,14 +51,33 @@ if (lab) {
 }
 
 const interest = document.querySelector('#interest');
+const exampleButton = document.querySelector('#copy-example');
+if (exampleButton) {
+  exampleButton.hidden = false;
+  exampleButton.addEventListener('click', async () => {
+    const sample = document.querySelector('#exercise p').innerText;
+    const prompt = document.querySelector('#example-prompt').innerText;
+    const state = document.querySelector('#example-status');
+    try {
+      await navigator.clipboard.writeText(sample + '\n\n' + prompt);
+      state.textContent = 'Copied.';
+    } catch {
+      state.textContent = 'Select and copy the example and prompt manually.';
+    }
+  });
+}
 if (interest) {
   const message = document.querySelector('#message');
   const button = document.querySelector('#draft');
   const status = document.querySelector('#copied');
   function updateMessage() {
-    message.textContent = 'Hi Jarret, I’d like to work one on one on ' +
+    message.textContent = 'Hi Jarret, I’d like one-on-one help with ' +
       interest.elements.topic.value + '. Could you tell me about your availability, session format and rates?';
     status.textContent = '';
+  }
+  const requestedTopic = new URLSearchParams(location.search).get('topic');
+  for (const option of interest.elements.topic) {
+    if (option.dataset.topic === requestedTopic) option.checked = true;
   }
   interest.addEventListener('change', updateMessage);
   updateMessage();

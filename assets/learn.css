@@ -30,3 +30,9 @@
 @media(max-width:760px){.learn .pair,.learn .slot{grid-template-columns:1fr;gap:8px}.learn .intro{padding:20px 0 30px}.learn .intro p{font-size:1rem}.learn .slot .btn{margin-top:6px}.learn .slot strong,.learn .slot time{font-size:1.05rem}.learn .top nav a{padding:7px 9px}.learn section{padding-top:26px}}
 @media print{.learn .intro .label{color:#222}.learn .btn{color:black;background:white}.learn .slot{break-inside:avoid}}
 .learn [hidden]{display:none!important}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:14px}
+.topics a{border:1px solid var(--line);border-radius:12px;padding:19px;text-decoration:none}
+.topics a:hover,.topics a:focus-visible{background:var(--soft);border-color:var(--link)}
+.topics strong,.topics span{display:block}
+.topics span{color:var(--muted);font-size:.92rem;margin-top:6px}
+.learn .tint button{white-space:normal;text-align:left}
