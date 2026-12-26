@@ -59,6 +59,8 @@ guide_routes=[private+g[0]+'/' for g in guides]
 topics='<section id="topics"><h2>What would you like to work on?</h2><div class="topics">'+''.join(
     f'<a href="/{private}{g[0]}/"><strong>{g[2]} →</strong><span>{g[4]}</span></a>' for g in guides)+'</div></section>'
 choices=''.join(f'<label><input type="radio" name="topic" data-topic="{g[0]}" value="{escape(g[11])}" {"checked" if i==0 else ""}>{g[2]}</label>' for i,g in enumerate(guides))
+record='projects/nevada-prison-record/'
+systems='consulting/'
 def page(path,title,desc,label,heading,intro,content):
     dest=Path(path)
     dest.mkdir(parents=True,exist_ok=True)
@@ -68,6 +70,8 @@ def page(path,title,desc,label,heading,intro,content):
         crumbs.append(('AI classes',base+hub))
     if path in guide_routes:
         crumbs.append(('AI tutoring',base+private))
+    if path==record:
+        crumbs.append(('Projects',base+'projects/'))
     crumbs.append((heading,url))
     graph=[{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':u} for i,(n,u) in enumerate(crumbs,1)]},
            {'@type':'WebPage','url':url,'name':title,'author':person,'description':desc}]
@@ -76,6 +80,11 @@ def page(path,title,desc,label,heading,intro,content):
     if path==private:
         graph.append({'@type':'Service','name':heading,'url':url,'provider':person,
                       'serviceType':['Private AI tutoring','AI consulting'],'description':desc})
+    if path==systems:
+        graph.append({'@type':'Service','name':'Independent systems and policy consulting',
+                      'provider':person,'url':url,'description':desc,'serviceType':['Process automation','Operational continuity','Policy research']})
+    if path==record:
+        graph[1]['about']={'@type':'WebSite','name':'Nevada Prison Record','url':'https://nevadaprisonrecord.netlify.app/'}
     if path==detail:
         graph.append(schema)
     if path==hub:
@@ -84,8 +93,10 @@ def page(path,title,desc,label,heading,intro,content):
     nav=header.replace('href="/ai-classes/"','href="/ai-classes/" aria-current="page"') if path==hub else header
     if path==private:
         nav=nav.replace('href="/ai-tutoring/"','href="/ai-tutoring/" aria-current="page"')
+    if path==systems:
+        nav=nav.replace('href="/consulting/"','href="/consulting/" aria-current="page"')
     trail=' / '.join(f'<a href="{u}">{n}</a>' for n,u in crumbs[:-1])
-    crosslink = '<p>Prefer individual help? <a href="/ai-tutoring/">Explore private AI tutoring and consulting with Jarret.</a></p>' if path not in (private,hub) and path not in guide_routes else ''
+    crosslink = '<p><a href="/ai-tutoring/">Independent lessons with Jarret</a> are separate from TMCC courses.</p>' if path==demo else ''
     html=f"""<!doctype html>
 <html lang="en">
 <head>
@@ -120,15 +131,17 @@ def page(path,title,desc,label,heading,intro,content):
 <p class="trail">{trail} / {heading}</p>
 </main>
 {footer}"""
-    if path==private or path in guide_routes:
+    if path==record:
+        html=html.replace('ai-class.png','record.png').replace('Jarret Orcutt, applied AI classes in Reno and online','Nevada Prison Record · Jarret Orcutt')
+    if path in (private,systems) or path in guide_routes:
         html=html.replace('ai-class.png','ai-private.png').replace('Jarret Orcutt, applied AI classes in Reno and online','Private AI tutoring and consulting with Jarret Orcutt')
     (dest/'index.html').write_text(html,encoding='utf8')
 
 page(hub,'AI Classes in Reno, NV and Online | Jarret Orcutt',
      'Learn AI workflows, custom GPTs and intelligent agents with Jarret Orcutt through TMCC EPIC. Compare Reno and online sessions and register with the college.',
      'Jarret Orcutt · Reno, Nevada','AI classes in Reno and online',
-     """<p>I prefer working one on one when you have a specific project in mind. For a group setting, I also teach a Saturday class open to the community through Truckee Meadows Community College.</p>
-<div class="btns"><a class="btn hot" href="/ai-tutoring/">Private tutoring and consulting</a><a class="btn" href="#dates">TMCC dates and registration</a></div>""",
+     """<p>Bring a recurring task to a Saturday class at Truckee Meadows Community College. Build a reusable AI project with me through TMCC EPIC, online or at the Meadowood Center in Reno.</p>
+<div class="btns"><a class="btn hot" href="#dates">TMCC dates and registration</a><a class="btn" href="/ai-classes/workflows-gpts-agents/">What to expect</a></div>""",
      f"""<section><h2>Who teaches AI in Reno?</h2><p>I’m Jarret Orcutt. I teach through EPIC, the community education program at Truckee Meadows Community College. If you’re opening ChatGPT for the first time, start with <a href="/ai-tutoring/chatgpt-for-beginners/">a beginner exercise</a>. If you’ve used AI and want to build a reusable project, choose a group session below.</p><h2>{course}</h2><p>A six-hour TMCC EPIC class for people who have already used an AI tool and want to build a repeatable process. Both formats cover the same material. <a href="/{detail}">See what you’ll build and what to bring.</a></p></section>
 {dates}
 <div class="pair"><section><h2>Meet your instructor</h2><p>I’m Jarret Orcutt. At TMCC, I work with people moving from education into employment. I also build tools like <a href="https://fair-hire-radar.netlify.app/">Fair Hire Radar</a>. My starting question in class is simple. Which part of your work takes longer than it should?</p>
@@ -188,11 +201,13 @@ Registration opens Friday.</output><div id="feedback">Thursday is invented. Frid
 <section class="tint"><h2>Bring your own recurring task</h2><p>In my TMCC EPIC course, you’ll build a workflow you can use after class.</p><a class="btn hot" href="/ai-classes/#dates">Find a class in Reno or online</a></section>""")
 
 page(private,'Private AI Tutoring and Consulting in Reno, NV | Jarret Orcutt',
-     'Work one on one with Jarret Orcutt, a Reno-based AI instructor. Get help with ChatGPT, custom GPTs, research and practical workflows for your own projects.',
-     'Jarret Orcutt · Reno, Nevada','Private AI tutoring and consulting',
-     """<p>One on one is my favorite way to teach. Bring me something you’ve been trying to do, show me where you get stuck, and we’ll work through it together.</p>
-<div class="btns"><a class="btn hot" href="https://www.linkedin.com/in/jarret-orcutt/">Contact me on LinkedIn ↗</a><a class="btn" href="#topics">Choose a topic</a></div>""",
-     f"""{topics}<div class="pair"><section><h2>Learn a skill</h2><p>If you’re new to AI, we can start with the first question you want to ask. If you’re already using ChatGPT, we can look at a prompt that keeps going wrong and figure out why.</p><p>For example, bring two drafts of an email. We can identify what sounds like you, write instructions to keep that voice and test them on a third example.</p></section>
+     'Learn ChatGPT, Google Gemini, Claude Code, Codex, Google Antigravity and GitHub with Jarret Orcutt in Reno. Bring your own project for one-on-one coaching.',
+     'Jarret Orcutt · Independent instruction · Reno, Nevada','Private AI tutoring and consulting',
+     """<p>Bring me the thing you’ve been trying to build. We can start with a first question in ChatGPT or Gemini, or sit down with your code and work through a release together.</p>
+<div class="btns"><a class="btn hot" href="#topics">Choose a topic</a><a class="btn" href="https://www.linkedin.com/in/jarret-orcutt/">Contact me on LinkedIn ↗</a></div><p><small>I offer these lessons independently. TMCC courses and registration are separate.</small></p>""",
+     f"""{topics}<section class="tint"><div class="label">Beyond a single task</div><h2>What would you like to build?</h2>
+<p>I can teach you to coordinate coding agents, connect tools and document the system so another person can run it. For an example, see how <a href="/projects/nevada-prison-record/">Nevada Prison Record</a> connects a visual story to source documents.</p>
+<a href="/consulting/">Explore systems, automation and policy consulting</a></section><div class="pair"><section><h2>Learn a skill</h2><p>If you’re new to AI, we can start with the first question you want to ask. If you’re already using ChatGPT, we can look at a prompt that keeps going wrong and figure out why.</p><p>For example, bring two drafts of an email. We can identify what sounds like you, write instructions to keep that voice and test them on a third example.</p></section>
 <section><h2>Work through a project</h2><p>For consulting, start with a task that eats up your week. We can map the steps, decide where AI would help and build a way to check the result.</p><p>For example, we could turn meeting notes into a weekly project update that flags missing dates and leaves decisions with you. <a href="/ai-demos/">Try the exercise.</a></p></section></div>
 <section class="tint" id="start"><div class="label">Getting started</div><h2>What do you want to do?</h2>
 <p>Choose a starting point to draft a message. Copy it, add a sentence about your goal and send it to me on LinkedIn. Leave out private documents and client information.</p>
@@ -218,16 +233,71 @@ for slug,title,heading,lead,example,scenario,issue,tip,prompt,test,help_text,top
         <span role="status" id="example-status"></span><p><strong>Check the result.</strong> {test}</p></section>
         <section><h2>How I can help you one on one</h2><p>{help_text}</p>
         <p><a class="btn hot" href="{inquiry}">Plan a session with Jarret</a></p>
-        <p>Private work is independent of TMCC. Prefer a group? <a href="/ai-classes/#dates">See my TMCC class dates and tuition.</a></p></section>
+        <p>This is an independent lesson. For a separate group course on workflows and GPTs, <a href="/ai-classes/#dates">see the TMCC course description and dates</a>.</p></section>
         <section><h2>Keep exploring</h2><ul><li><a href="{reference}">{reference_label}</a></li>
         <li><a href="/{private}{related}/">{adjacent}</a></li>
         <li><a href="/ai-tutoring/#topics">Compare all tutoring topics</a></li></ul></section>""")
+
+# The diagram is navigation, not a chart. Keep the public Record independent.
+records = 'https://nevadaprisonrecord.netlify.app/'
+sections = [('People','people'),('Prisons','prisons'),('Deaths in custody','deaths-in-custody'),
+            ('Money','money'),('Staff','staff'),('Parole','parole'),('Education','education'),
+            ('Laws','laws'),('Board','board-of-prison-commissioners'),('Documents','documents'),('History','history')]
+def strand(i,label,slug):
+    bend = (i-5)*4
+    curve=f'M 0 14 C 95 {14+bend} 150 {14-bend} 240 14 S 390 {14+bend} 480 14'
+    return f"""<a href="{records}{slug}/"><span>{label}</span>
+    <svg aria-hidden="true" viewBox="0 0 480 28" preserveAspectRatio="none">
+    <path d="{curve}" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="12 3"/>
+    </svg><span aria-hidden="true">↗</span></a>"""
+paths=''.join(strand(i,*row) for i,row in enumerate(sections))
+page(record,'Nevada Prison Record | Interactive Public Data by Jarret Orcutt',
+     'Explore eleven linked sections of Nevada prison history, public data and source documents. Jarret Orcutt explains the design and how to check a figure.',
+     'Independent project · Public records and interactive design','Nevada Prison Record',
+     f"""<p>What did Nevada spend on its prisons, who was there and what was happening in the same year? I built Nevada Prison Record so a reader could follow a question across those records and get back to the source.</p>
+     <div class="btns"><a class="btn hot" href="{records}">Explore the live strands ↗</a><a class="btn" href="#read">How to read the record</a></div>""",
+     f"""<section class="pair" id="read"><div><h2>Eleven strands, one record</h2>
+     <p>On the live site, each strand represents a different part of the public record. Move across one to set off a wave. Scroll and the pieces settle into charts. Pick a subject here to go straight to its records.</p>
+     <p>These lines are a directory. Their shapes don’t encode values.</p>
+     <p><a href="{records}map/">View the statewide map and films</a> · <a href="{records}nsp-timeline/">Follow Nevada State Prison year by year</a></p></div>
+     <div class="strands">{paths}</div></section>
+     <section class="tint"><div class="label">Try a research question</div><h2>Did more people have access to education?</h2>
+     <p>Start with <a href="{records}education/">Education</a>. Pick two years and write down what each figure counts. Look for the difference between people, enrollments and completions. In <a href="{records}people/">People</a>, check whether the population covers the same dates and facilities.</p>
+     <p>Follow a figure back to its source. If the two years use different definitions, report that difference before drawing a conclusion.</p></section>
+     <div class="pair"><section><h2>How I check a rebuild</h2><p>Changing the way a reader moves through a timeline can strand an old bookmark. I compare the new page with the old one, check the photographs and credits, test the links to individual years and check the layout on a narrow screen.</p>
+     <p>When the design changes, a researcher’s link to a year should still take them there.</p></section>
+     <section><h2>Learn the method</h2><p>Bring a public dataset or a report. I can teach you to trace a claim, build a small interactive view and write a check that catches missing records on the next update.</p>
+     <p><a href="/ai-tutoring/gemini/">Practice comparing sources in Gemini</a> · <a href="/consulting/#policy">Explore policy research and program design</a></p></section></div>
+     <p>This is an independent public-records project. It does not speak for a college, commission or government agency.</p>""")
+
+page(systems,'AI Systems, Automation and Policy Consulting in Reno | Jarret Orcutt',
+     'Learn to build automated systems, plan operational handoffs and test AI tools with Jarret Orcutt in Reno. Explore independent consulting and policy research.',
+     'Reno, Nevada · Independent teaching and consulting','Bring me the whole problem',
+     """<p>What would stop working if your most experienced person took a month off? Show me the steps they handle. I can teach you to document them, build the parts worth automating and test whether someone else can run the system.</p>
+     <div class="btns"><a class="btn hot" href="#start">Discuss a project</a><a class="btn" href="#systems">See what we can build</a></div>""",
+     """<section id="systems"><h2>From intake to handoff</h2>
+     <p>Suppose requests come in by email, two people copy them into different spreadsheets and one person knows which requests need a call. Buying another tool won’t settle who owns the next step.</p>
+     <div class="topics"><a href="/ai-tutoring/workflow-automation/"><strong>Process automation →</strong><span>Map the intake fields, remove duplicate entry and route exceptions to a person. Try a reporting exercise.</span></a>
+     <a href="/ai-tutoring/custom-gpts/"><strong>Knowledge and continuity →</strong><span>Turn approved procedures into a searchable guide. Test what it does when a rule is missing.</span></a>
+     <a href="/ai-tutoring/claude-code/"><strong>Build and maintain the system →</strong><span>Connect a form, data store and dashboard. Use version control to track changes and recover a working version.</span></a></div></section>
+     <section class="tint"><div class="label">A practical test for scaling</div><h2>Double the requests. Change the operator.</h2>
+     <p>Give a second person the written instructions and a batch of fictional requests. Include a duplicate, a missing field and a failed notification. Can they spot the errors, restart safely and explain what still needs attention?</p>
+     <p>We can measure time per request, corrections and unresolved cases before expanding the system. A useful handoff includes a process map, a working example, test cases and a recovery checklist.</p>
+     <a href="/ai-tutoring/codex-antigravity-github/">See how I divide a software build among AI agents</a></section>
+     <div class="pair"><section id="policy"><h2>Policy and program design</h2>
+     <p>I work at the intersection of reentry, education and workforce development. I can teach you to compare public sources, map how a policy becomes a program and identify where someone could fall through a handoff.</p>
+     <p>For example, if a program promises a referral, what record shows that the person actually reached the next service? We can work through the evidence needed to answer that question.</p>
+     <p><a href="/projects/nevada-prison-record/">Explore Nevada Prison Record</a> · <a href="/talks/">Watch my public presentations</a></p></section>
+     <section id="start"><h2>What would you like to change?</h2><p>Tell me what you’re trying to accomplish, who does the work today and where it breaks down. A short description is enough. Keep client records, student information and internal documents out of the first message.</p>
+     <p><a class="btn hot" href="https://www.linkedin.com/in/jarret-orcutt/">Contact Jarret on LinkedIn ↗</a></p>
+     <p>My independent consulting is separate from TMCC and my public service. I don’t offer access to officials or influence over public decisions.</p></section></div>""")
+
 
 # Include only published portfolio directories. Project sites maintain their own maps.
 namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('',namespace)
 root=ET.Element('urlset',xmlns=namespace)
-for route in ['', 'about/', 'projects/', 'talks/', 'cv/',hub,detail,job,demo,private,*guide_routes]:
+for route in ['', 'about/', 'projects/', 'talks/', 'cv/',hub,detail,job,demo,private,systems,record,*guide_routes]:
     assert Path(route+'index.html').exists()
     ET.SubElement(ET.SubElement(root,'url'),'loc').text=base+route
 ET.indent(root)

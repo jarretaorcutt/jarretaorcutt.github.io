@@ -17,6 +17,57 @@
     "custom-gpts"
   ],
   [
+    "claude-code",
+    "Claude Code Tutoring in Reno | Git, Testing and Code Review",
+    "Learn Claude Code on a real project",
+    "I can teach you to read an unfamiliar codebase, give Claude Code one bounded change and review the diff before it reaches GitHub.",
+    "Find the right file before editing",
+    "A class date appears in a web page, a calendar and a search preview. You change the web page. The next build puts the old date back.",
+    "Look for the source of truth",
+    "A generated file can look exactly like the file you need to edit. Start with a read-only walkthrough in a practice repository you control.",
+    "Trace where the class date comes from. Show me the source file, the build step and the generated outputs. Explain how I could check all three after an edit. Don’t change files or publish anything.",
+    "Ask for one small edit on a separate branch. Rebuild twice. Verify the date on screen and in the page data, then check the diff for unrelated changes. You should be able to explain how to undo the change.",
+    "Bring a small project you have permission to use. We can trace a bug, isolate a fix, write a test and review a pull request together. If you’re new to Git, we’ll start with a local copy.",
+    "learning Claude Code and reviewing changes in GitHub",
+    "/projects/nevada-prison-record/",
+    "See how I check a rebuilt public archive",
+    "codex-antigravity-github"
+  ],
+  [
+    "codex-antigravity-github",
+    "OpenAI Codex, Google Antigravity and GitHub Coaching in Reno",
+    "Build a game with Codex and Google Antigravity",
+    "I’m using Google Antigravity and OpenAI Codex on a game I’m shipping through GitHub. I can teach you how to divide a build among agents and decide what is ready to release.",
+    "Coordinate three agents and test a GitHub release",
+    "A player pauses a game, resizes the window and returns to play. The score should stay put, the clock should stay paused and the next keypress should happen only once.",
+    "Decide who owns the shared state",
+    "Give one agent the pause logic, a second the layout and a third the test. Agree on the pause signal before anyone edits. Have one person review the combined change.",
+    "Write a plan for the pause and resize test. Assign each task to a different owner. Name the files each may edit, the shared interface and how to reproduce a failure. Stop before implementation.",
+    "Run the test with the combined changes. Hold a key while pausing and try it again. A game that passes three separate checks can still move twice when you resume.",
+    "I’ve had about 16 agents working at once. The useful part is deciding which jobs can run together, which need to wait and what I have to check myself. We can start with one branch, a playable preview and a release checklist.",
+    "using Codex, Antigravity and GitHub for a multi-agent build",
+    "/projects/#learning-tools",
+    "Explore my public games and training projects",
+    "claude-code"
+  ],
+  [
+    "gemini",
+    "Google Gemini Tutoring in Reno | Research and Reporting",
+    "Use Google Gemini to compare sources",
+    "I can help you turn a pile of public reports into a reviewable table. Start with one question, keep the source for each answer and make disagreement easy to see.",
+    "Two reports, two different counts",
+    "A June bulletin says 40 people enrolled. A July report says 31 people completed a course. Neither says whether the two groups are the same.",
+    "Can you report a completion rate?",
+    "Dividing 31 by 40 gives a precise number. To call it a completion rate, you need to know that the 31 came from the same group of 40.",
+    "Make a table with columns for source, reporting period, exact wording, measure and count. Identify the missing evidence needed to calculate a completion rate. Don’t infer that the cohorts match.",
+    "The result should preserve both figures and leave the rate open. Add a sentence confirming the July completions came from the June group. See whether the answer now explains why the calculation is justified.",
+    "We can work through a public report in Gemini, build a reusable extraction checklist and plan a spreadsheet or reporting process someone else can verify.",
+    "using Gemini to compare sources and build reports",
+    "/projects/nevada-prison-record/",
+    "Follow the sources in Nevada Prison Record",
+    "research-and-writing"
+  ],
+  [
     "custom-gpts",
     "Custom GPT Help and AI Agent Tutoring in Reno",
     "Build a custom GPT you can test",
@@ -65,7 +116,7 @@
     "checking sources and editing a draft in my own voice",
     "/projects/#research",
     "Explore my AI and criminal justice news project",
-    "chatgpt-for-beginners"
+    "gemini"
   ],
   [
     "building-with-ai",
@@ -77,12 +128,12 @@
     "Make the first test specific",
     "Before asking an AI coding tool for a complete app, describe one screen, one choice and what someone should see next.",
     "Build one browser exercise with two choices, an explanation for each and a retry button. Keep it keyboard accessible. Use fictional examples. Show how I can change the question without editing the layout.",
-    "Try the wrong choice twice. Can you retry? Can you finish with a keyboard? Change the question and check that the old explanation disappears. Write down failures before you add features.",
+    "Run the wrong choice twice. Can you retry? Can you finish with a keyboard? Change the question and check that the old explanation disappears. Write down failures before you add features.",
     "I can help you turn a rough idea into a project brief, direct an AI coding tool, read an error and test the result. We can work toward a small demo you can explain and keep improving.",
     "turning a project idea into a prototype",
     "/projects/#learning-tools",
     "Try the learning tools and games I’ve built",
-    "workflow-automation"
+    "codex-antigravity-github"
   ],
   [
     "job-search",
