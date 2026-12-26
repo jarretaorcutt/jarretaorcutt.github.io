@@ -1,0 +1,26 @@
+name: Check class listings
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 18 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check links and tuition
+        run: python3 .github/check.py
+      - name: Detect expired sessions or stale generated pages
+        run: |
+          python3 .github/education.py
+          git diff --exit-code -- ai-classes ai-demos sitemap.xml || {
+            echo "::error::Review TMCC dates, run python .github/education.py and commit the refreshed pages."
+            exit 1
+          }

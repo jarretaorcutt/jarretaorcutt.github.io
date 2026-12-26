@@ -1,0 +1,32 @@
+/* Shared course and exercise layouts */
+.learn h1{font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.08;letter-spacing:-.035em;margin:10px 0 18px;text-wrap:balance}
+.learn p{max-width:65ch;margin:10px 0 18px}
+.learn .intro{padding:36px 0 50px}
+.learn .intro p{font-size:1.14rem}
+.learn .label{font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.learn .intro .label{color:#a5edeb}
+.learn h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;margin:0 0 18px}
+.learn main{padding-bottom:55px}
+.learn section{padding:36px 0 12px}
+.learn .slot{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:16px;padding:21px 0;border-top:1px solid var(--line)}
+.slot strong,.slot time{display:block;font-size:1.14rem;font-weight:700}
+.slot .btn{justify-content:center;background:var(--brand);border:0}
+.learn .btn:hover,.learn button:hover{filter:brightness(1.12);text-decoration:underline}
+.learn .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,68px);border-top:1px solid var(--line);margin-top:18px}
+.learn .tint{background:var(--soft);padding:clamp(18px,4vw,40px);border-radius:16px;margin-top:24px}
+.learn .tint .label{color:var(--link)}
+.learn .trail{margin-top:24px}
+.learn details{border-top:1px solid var(--line);padding:16px 0}
+.learn summary{cursor:pointer;font-weight:700}
+.learn li{padding:5px}
+.learn fieldset{border:0;padding:0;margin:0 0 18px}
+.learn legend{font-weight:700;margin-bottom:10px}
+.learn label{display:block;cursor:pointer;padding:8px 0}
+.learn input{accent-color:var(--link);margin-right:8px}
+.learn button{cursor:pointer;font-family:inherit}
+.learn output{display:block;white-space:pre-wrap;margin-bottom:18px}
+.learn #feedback{font-weight:600}
+.learn a:focus-visible,.learn button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:760px){.learn .pair,.learn .slot{grid-template-columns:1fr;gap:8px}.learn .intro{padding:20px 0 30px}.learn .intro p{font-size:1rem}.learn .slot .btn{margin-top:6px}.learn .slot strong,.learn .slot time{font-size:1.05rem}.learn .top nav a{padding:7px 9px}.learn section{padding-top:26px}}
+@media print{.learn .intro .label{color:#222}.learn .btn{color:black;background:white}.learn .slot{break-inside:avoid}}
+.learn [hidden]{display:none!important}

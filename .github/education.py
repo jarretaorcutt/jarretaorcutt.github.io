@@ -1,0 +1,180 @@
+"""Run from repo root. Edit sessions here, then run python .github/education.py."""
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+import json, re
+from html import escape
+from xml.etree import ElementTree as ET
+
+base = 'https://jarretaorcutt.github.io/'
+catalog = 'https://www.tmcc.edu/educational-programs-inspiring-community'
+sessions = [
+    ('36526','2027-02-20','Online'),
+    ('36527','2027-04-24','TMCC Meadowood Center, Reno'),
+]
+# These two 9 a.m. Pacific sessions have different UTC offsets.
+offsets = {'36526':'-08:00','36527':'-07:00'}
+course = 'AI: Workflows, GPTs, and Intelligent Agents'
+person = {'@type':'Person','@id':base+'#person','name':'Jarret Orcutt','url':base}
+hub = 'ai-classes/'
+detail = hub+'workflows-gpts-agents/'
+job = hub+'job-search/'
+demo = 'ai-demos/'
+instances, rows = [], []
+for code, date, place in sessions:
+    start = datetime.fromisoformat(date+'T09:00:00'+offsets[code])
+    if datetime.now(timezone.utc) >= start:
+        continue
+    url = f'https://truckee.augusoft.net/connect/ClassInfo/ClassInformation?int_class_id={code}&int_category_id=0&int_sub_category_id=0&int_catalog_id=0'
+    online = place=='Online'
+    instances.append({'@type':'CourseInstance','@id':base+detail+'#section-'+code,
+        'name':course,'courseMode':'online' if online else 'onsite','url':url,
+        'startDate':start.isoformat(),'endDate':(start+timedelta(hours=6)).isoformat(),
+        'instructor':person,'location':{'@type':'VirtualLocation','url':url} if online else
+        {'@type':'Place','name':'TMCC Meadowood Center','address':{'@type':'PostalAddress',
+        'addressLocality':'Reno','addressRegion':'NV','addressCountry':'US'}},
+        'offers':{'@type':'Offer','price':'99.00','priceCurrency':'USD','url':url}})
+    rows.append(f"""<div class="slot" data-start="{start.isoformat()}">
+      <div><time datetime="{date}">{start.strftime('%A, %B %d, %Y')}</time>9 a.m. to 3 p.m. Pacific</div>
+      <div><strong>{place}</strong>$99 tuition · Section {code}</div>
+      <a class="btn" data-section="{code}" href="{escape(url)}">Register at TMCC <span aria-hidden="true">↗</span></a>
+    </div>""".replace('class="btn"',f'class="btn" aria-label="Register at TMCC for {place} on {date}"'))
+dates = f"""<section id="dates"><h2>Choose a class date</h2>
+{''.join(rows)}
+<p id="empty" {'hidden' if rows else ''}>No upcoming dates are listed here. Check the TMCC catalog for the next session.</p>
+<p>TMCC handles enrollment. Check <a href="{catalog}">TMCC EPIC</a> for current availability and any schedule changes.</p></section>"""
+schema = {'@type':'Course','@id':base+detail+'#course','url':base+detail,'name':course,
+          'description':'Build a reusable AI workflow for research, planning or project organization.',
+          'provider':{'@type':'CollegeOrUniversity','name':'Truckee Meadows Community College','url':'https://www.tmcc.edu/'},
+          'coursePrerequisites':'Basic experience with an AI tool'}
+if instances:
+    schema['hasCourseInstance']=instances
+
+template = Path('projects/index.html').read_text(encoding='utf8')
+footer = template[template.index('<footer>'):]
+header = template[template.index('<header'):template.index('</header>')+9].replace('../','/').replace('href="./" aria-current="page"','href="/projects/"')
+fonts = template[template.index('<link rel="preconnect"'):template.index('<link rel="stylesheet" href="../assets')]
+def page(path,title,desc,label,heading,intro,content):
+    dest=Path(path)
+    dest.mkdir(parents=True,exist_ok=True)
+    url=base+path
+    crumbs=[('Jarret Orcutt',base)]
+    if path in (detail,job):
+        crumbs.append(('AI classes',base+hub))
+    crumbs.append((heading,url))
+    graph=[{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':u} for i,(n,u) in enumerate(crumbs,1)]},
+           {'@type':'WebPage','url':url,'name':title,'author':person,'description':desc}]
+    if path==detail:
+        graph.append(schema)
+    if path==hub:
+        graph[1]['about']={'@id':base+detail+'#course','@type':'Course','name':course,'url':base+detail}
+    data=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
+    nav=header.replace('href="/ai-classes/"','href="/ai-classes/" aria-current="page"') if path==hub else header
+    trail=' / '.join(f'<a href="{u}">{n}</a>' for n,u in crumbs[:-1])
+    html=f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<meta name="author" content="Jarret Orcutt">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5563">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{base}assets/ai-class.png">
+<meta property="og:image:alt" content="Jarret Orcutt, applied AI classes in Reno and online">
+<meta name="twitter:card" content="summary_large_image">
+{fonts}<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/learn.css">
+<script type="application/ld+json">{data}</script>
+<script src="/assets/learn.js" defer></script>
+</head>
+<body class="learn">
+<div class="band"><div class="in">
+{nav}
+<div class="intro"><div class="label">{label}</div>
+<h1>{heading}</h1>{intro}</div></div></div>
+<main class="in">
+{content}
+<p class="trail">{trail} / {heading}</p>
+</main>
+{footer}"""
+    (dest/'index.html').write_text(html,encoding='utf8')
+
+page(hub,'AI Classes in Reno, NV and Online | Jarret Orcutt',
+     'Learn AI workflows, custom GPTs and intelligent agents with Jarret Orcutt through TMCC EPIC. Compare Reno and online sessions and register with the college.',
+     'Jarret Orcutt · TMCC EPIC','AI classes in Reno and online',
+     """<p>Bring a task you do every week. In one Saturday, build an AI workflow you can use again. I teach this six-hour class through Truckee Meadows Community College.</p>
+<div class="btns"><a class="btn hot" href="#dates">Dates and registration</a><a class="btn" href="/ai-demos/">Try a sample exercise</a></div>""",
+     f"""<section><h2>{course}</h2><p>For people who have already used an AI tool and want to build a repeatable process. Both formats cover the same material. <a href="/{detail}">See what you’ll build and what to bring.</a></p></section>
+{dates}
+<div class="pair"><section><h2>Meet your instructor</h2><p>I’m Jarret Orcutt. At TMCC, I work with people moving from education into employment. I also build tools like <a href="https://fair-hire-radar.netlify.app/">Fair Hire Radar</a>. My starting question in class is simple. Which part of your work takes longer than it should?</p>
+<p><a href="/cv/">Read my CV</a> · <a href="/projects/">Explore my projects</a></p>
+<p><a href="https://www.ccdaily.com/2024/05/riding-the-ai-tidal-wave/">Community College Daily</a> covered how I used AI to teach English at TMCC.</p></section>
+<section><h2>Practice before class</h2><p>Try turning rough notes into an action plan. See how a missing deadline can become an invented promise, then fix the instructions.</p>
+<p><a href="/ai-demos/">Try the workflow exercise</a></p>
+<p>Looking for my employment workshop? <a href="/{job}">Explore AI for job searches.</a></p></section></div>""")
+page(detail,course+' | TMCC EPIC with Jarret Orcutt',
+     'Explore the six-hour TMCC EPIC course on building reusable AI workflows. Review prerequisites, an example project and registration options in Reno and online.',
+     'TMCC EPIC · Noncredit · Jarret Orcutt',course,
+     """<p>Learn to give an AI tool a recurring job, define the result you need and check its work before you use it.</p><a class="btn hot" href="#dates">Choose a session</a>""",
+     f"""<div class="pair"><section><h2>What you’ll build</h2><p>Leave with at least one working AI project or workflow. You’ll explore how custom GPTs and task-based agents can support research, planning, writing and project organization.</p></section>
+<section><h2>What to bring</h2><p>Some experience with an AI tool will help you follow along. TMCC recommends a charged laptop and access to a tool such as ChatGPT, Claude or Gemini. Bring a fictional or public example of a task you want to improve.</p></section></div>
+{dates}
+<section class="tint"><div class="label">Example project</div><h2>A weekly project brief</h2>
+<ol><li>Collect the week’s decisions, tasks and unresolved questions.</li><li>Tell the tool which fields to extract and when to leave a field blank.</li><li>Check each claim against the notes. Keep responsibility for deadlines and decisions with a person.</li><li>Save the instructions and test them against a second week of notes.</li></ol>
+<a href="/ai-demos/">Practice with sample notes</a></section>
+<section><h2>Before you enroll</h2>
+<details><summary>Is this a first introduction to AI?</summary><p>The course assumes you’ve tried basic prompts. Practice asking a tool to summarize a short public document and checking its answer before class.</p></details>
+<details><summary>Do I attend both sessions?</summary><p>No. Each offering is one six-hour Saturday class. Choose one format when you register.</p></details>
+<details><summary>Where do I pay?</summary><p>Registration and payment take place on TMCC’s website. This personal site does not collect enrollment information.</p></details>
+</section>""")
+
+page(job,'Using AI to Land a Job Faster | Jarret Orcutt, Reno',
+     'Practice matching a résumé to a job posting with a worked example from Jarret Orcutt. Find TMCC EPIC workshop information and current AI classes.',
+     'Job search · Workshop resource','Using AI to Land a Job Faster',
+     """<p>Start with the experience you can prove. Use AI to find connections to a job posting and flag the gaps you still need to address.</p><a class="btn hot" href="/ai-classes/#dates">See current AI classes</a>""",
+     f"""<section><h2>Workshop availability</h2><p>TMCC EPIC announced this workshop for job seekers. I don’t have a new date listed here for this workshop. Check <a href="{catalog}">TMCC EPIC</a> for openings or read <a href="https://www.linkedin.com/posts/truckee-meadows-community-college_ai-can-write-a-r%C3%A9sum%C3%A9-but-do-you-know-how-activity-7500937969558675456-O-Ae">TMCC’s workshop announcement</a>.</p></section>
+<section class="tint"><div class="label">Five-minute exercise</div><h2>Find the evidence behind a résumé bullet</h2>
+<p><strong>Job requirement</strong> &nbsp; Coordinate schedules and resolve coverage gaps.</p>
+<p><strong>Applicant’s notes</strong> &nbsp; I posted the weekly rota for eight volunteers. When someone called out, I asked other volunteers to cover.</p>
+<p><strong>Try this instruction</strong></p><blockquote>Use only my notes. Draft one résumé bullet that addresses the requirement. List any claims you couldn’t verify and ask one question that would make the bullet stronger.</blockquote>
+<p><strong>A supported answer</strong> &nbsp; Published weekly schedules for eight volunteers and arranged coverage for absences.</p>
+<p>Could the applicant claim a 30% improvement in attendance? The notes give no evidence for that figure. Check every number before using a draft. Remove contact details and sensitive information before sharing examples with a tool.</p></section>
+<section><h2>Take the next step</h2><p>Use the same approach to prepare interview examples. For each skill, describe a situation, your action and a result you can verify.</p><a href="/ai-classes/workflows-gpts-agents/">Learn to build a reusable workflow in my separate AI course</a></section>""")
+page(demo,'Interactive AI Workflow Exercise | Jarret Orcutt',
+     'Turn meeting notes into an action plan, catch a made-up deadline and copy a reusable prompt. A free browser exercise for Jarret Orcutt’s AI classes.',
+     'Practice lab · About two minutes','Can you spot the invented deadline?',
+     """<p>Test how a small change to your instructions affects a project brief. This exercise uses written examples. It runs in your browser without calling an AI service.</p><a class="btn" href="/ai-classes/">Explore AI classes</a>""",
+     """<section><h2>Start with the meeting notes</h2><p>“Maya will send the room request by Tuesday. Luis will draft the flyer. We want to open registration Friday if the room is confirmed.”</p></section>
+<div class="pair"><section><h2>Build your instructions</h2>
+<form id="lab"><fieldset><legend>What should the tool return?</legend>
+<label><input type="radio" name="format" value="list" checked>Task list</label>
+<label><input type="radio" name="format" value="email">Email to the team</label></fieldset>
+<fieldset><legend>How should it handle gaps?</legend>
+<label><input type="checkbox" id="missing">Flag missing deadlines</label>
+<label><input type="checkbox" id="condition">Keep tentative plans conditional</label></fieldset></form>
+<noscript>Enable JavaScript to compare examples. Luis has no deadline, and Friday depends on room confirmation.</noscript>
+</section>
+<section class="tint" aria-live="polite"><div class="label">Sample result</div><output id="sample" for="missing condition">Maya — Room request by Tuesday.
+Luis — Flyer by Thursday.
+Registration opens Friday.</output><div id="feedback">Thursday is invented. Friday depends on room confirmation.</div></section></div>
+<section><h2>Your reusable prompt</h2><output id="prompt">Turn the meeting notes into a task list. Include each owner and action.</output>
+<button id="copy" class="btn dark" hidden>Copy prompt</button> <span role="status" id="status"></span>
+<p>Before sending anything, compare every name, date and commitment with the original notes. Try the same prompt on a second example and see what it misses.</p></section>
+<section class="tint"><h2>Bring your own recurring task</h2><p>In my TMCC EPIC course, you’ll build a workflow you can use after class.</p><a class="btn hot" href="/ai-classes/#dates">Find a class in Reno or online</a></section>""")
+
+# Include only published portfolio directories. Project sites maintain their own maps.
+namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
+ET.register_namespace('',namespace)
+root=ET.Element('urlset',xmlns=namespace)
+for route in ['', 'about/', 'projects/', 'talks/', 'cv/',hub,detail,job,demo]:
+    assert Path(route+'index.html').exists()
+    ET.SubElement(ET.SubElement(root,'url'),'loc').text=base+route
+ET.indent(root)
+ET.ElementTree(root).write('sitemap.xml',encoding='utf-8',xml_declaration=True)
+

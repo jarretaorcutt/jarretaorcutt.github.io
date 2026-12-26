@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive AI Workflow Exercise | Jarret Orcutt</title>
+<meta name="description" content="Turn meeting notes into an action plan, catch a made-up deadline and copy a reusable prompt. A free browser exercise for Jarret Orcutt’s AI classes.">
+<meta name="author" content="Jarret Orcutt">
+<link rel="canonical" href="https://jarretaorcutt.github.io/ai-demos/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5563">
+<meta property="og:title" content="Interactive AI Workflow Exercise | Jarret Orcutt">
+<meta property="og:description" content="Turn meeting notes into an action plan, catch a made-up deadline and copy a reusable prompt. A free browser exercise for Jarret Orcutt’s AI classes.">
+<meta property="og:url" content="https://jarretaorcutt.github.io/ai-demos/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jarretaorcutt.github.io/assets/ai-class.png">
+<meta property="og:image:alt" content="Jarret Orcutt, applied AI classes in Reno and online">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/learn.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Jarret Orcutt", "item": "https://jarretaorcutt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Can you spot the invented deadline?", "item": "https://jarretaorcutt.github.io/ai-demos/"}]}, {"@type": "WebPage", "url": "https://jarretaorcutt.github.io/ai-demos/", "name": "Interactive AI Workflow Exercise | Jarret Orcutt", "author": {"@type": "Person", "@id": "https://jarretaorcutt.github.io/#person", "name": "Jarret Orcutt", "url": "https://jarretaorcutt.github.io/"}, "description": "Turn meeting notes into an action plan, catch a made-up deadline and copy a reusable prompt. A free browser exercise for Jarret Orcutt’s AI classes."}]}</script>
+<script src="/assets/learn.js" defer></script>
+</head>
+<body class="learn">
+<div class="band"><div class="in">
+<header class="top">
+      <a class="name" href="/">Jarret Orcutt</a>
+      <nav aria-label="Site"><a href="/">Home</a><a href="/about/">About</a><a href="/projects/">Projects</a><a href="/talks/">Talks &amp; media</a><a href="/cv/">CV</a><a href="/ai-classes/">AI classes</a><a class="li" href="https://www.linkedin.com/in/jarret-orcutt/" rel="me">LinkedIn</a></nav>
+    </header>
+<div class="intro"><div class="label">Practice lab · About two minutes</div>
+<h1>Can you spot the invented deadline?</h1><p>Test how a small change to your instructions affects a project brief. This exercise uses written examples. It runs in your browser without calling an AI service.</p><a class="btn" href="/ai-classes/">Explore AI classes</a></div></div></div>
+<main class="in">
+<section><h2>Start with the meeting notes</h2><p>“Maya will send the room request by Tuesday. Luis will draft the flyer. We want to open registration Friday if the room is confirmed.”</p></section>
+<div class="pair"><section><h2>Build your instructions</h2>
+<form id="lab"><fieldset><legend>What should the tool return?</legend>
+<label><input type="radio" name="format" value="list" checked>Task list</label>
+<label><input type="radio" name="format" value="email">Email to the team</label></fieldset>
+<fieldset><legend>How should it handle gaps?</legend>
+<label><input type="checkbox" id="missing">Flag missing deadlines</label>
+<label><input type="checkbox" id="condition">Keep tentative plans conditional</label></fieldset></form>
+<noscript>Enable JavaScript to compare examples. Luis has no deadline, and Friday depends on room confirmation.</noscript>
+</section>
+<section class="tint" aria-live="polite"><div class="label">Sample result</div><output id="sample" for="missing condition">Maya — Room request by Tuesday.
+Luis — Flyer by Thursday.
+Registration opens Friday.</output><div id="feedback">Thursday is invented. Friday depends on room confirmation.</div></section></div>
+<section><h2>Your reusable prompt</h2><output id="prompt">Turn the meeting notes into a task list. Include each owner and action.</output>
+<button id="copy" class="btn dark" hidden>Copy prompt</button> <span role="status" id="status"></span>
+<p>Before sending anything, compare every name, date and commitment with the original notes. Try the same prompt on a second example and see what it misses.</p></section>
+<section class="tint"><h2>Bring your own recurring task</h2><p>In my TMCC EPIC course, you’ll build a workflow you can use after class.</p><a class="btn hot" href="/ai-classes/#dates">Find a class in Reno or online</a></section>
+<p class="trail"><a href="https://jarretaorcutt.github.io/">Jarret Orcutt</a> / Can you spot the invented deadline?</p>
+</main>
+<footer>
+  <div class="in">
+    <div><a href="https://www.linkedin.com/in/jarret-orcutt/" rel="me">LinkedIn</a><a href="https://www.youtube.com/channel/UC0bgUKDwfOracm9jmx8cd7w" rel="me">YouTube</a><a href="https://www.instagram.com/jarretorcutt/" rel="me">Instagram</a></div>
+    <p>Reno, Nevada. A personal website. Views and projects here are his own, not official publications of, or endorsed by, any organization he works with.</p>
+  </div>
+</footer>
+</body>
+</html>
