@@ -49,3 +49,27 @@ if (lab) {
     }
   });
 }
+
+const interest = document.querySelector('#interest');
+if (interest) {
+  const message = document.querySelector('#message');
+  const button = document.querySelector('#draft');
+  const status = document.querySelector('#copied');
+  function updateMessage() {
+    message.textContent = 'Hi Jarret, I’d like to work one on one on ' +
+      interest.elements.topic.value + '. Could you tell me about your availability, session format and rates?';
+    status.textContent = '';
+  }
+  interest.addEventListener('change', updateMessage);
+  updateMessage();
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message.textContent);
+      status.textContent = 'Copied. Paste it into a LinkedIn message when you’re ready.';
+    } catch {
+      window.getSelection().selectAllChildren(message);
+      status.textContent = 'Message selected. Use your device’s Copy command.';
+    }
+  });
+}

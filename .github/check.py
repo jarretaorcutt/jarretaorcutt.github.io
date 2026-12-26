@@ -1,6 +1,7 @@
 """Check portfolio navigation and the official TMCC course pages."""
 from pathlib import Path
-import re, html, json
+import re, html, json, os
+from urllib.error import HTTPError
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
@@ -29,8 +30,17 @@ for url in sorted(pages):
 
 for code,url in sections.items():
     assert url.startswith('https://truckee.augusoft.net/connect/ClassInfo/ClassInformation?int_class_id='+code+'&')
-    with urlopen(Request(url,headers={'User-Agent':'Course link checker (jarretaorcutt.github.io)'}),timeout=30) as response:
-        page=html.unescape(response.read().decode('utf8','replace'))
+    try:
+        with urlopen(Request(url,headers={'User-Agent':'Course link checker (jarretaorcutt.github.io)'}),timeout=30) as response:
+            page=html.unescape(response.read().decode('utf8','replace'))
+    except HTTPError as exc:
+        if exc.code != 403 or not os.getenv('GITHUB_ACTIONS'):
+            raise
+        message=f'TMCC denied the GitHub runner access to {code}. Registration and tuition unverified. Run python .github/check.py locally.'
+        print('::warning::'+message)
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+            print(message, file=summary)
+        continue
     text=' '.join(re.sub('<[^>]+>',' ',page).split())
     for expected in ['Jarret Orcutt','Workflows, GPTs, and Intelligent Agents','$99.00']:
         assert expected in text, (code,expected)
