@@ -84,7 +84,7 @@ def page(path,title,desc,label,heading,intro,content):
         graph.append({'@type':'Service','name':'Independent systems and policy consulting',
                       'provider':person,'url':url,'description':desc,'serviceType':['Process automation','Operational continuity','Policy research']})
     if path==record:
-        graph[1]['about']={'@type':'WebSite','name':'Nevada Prison Record','url':'https://nevadaprisonrecord.netlify.app/'}
+        graph[1]['about']={'@type':'WebSite','name':'Nevada Prison Record','url':'https://jarretaorcutt.github.io/nevada-prison-record/'}
     if path==detail:
         graph.append(schema)
     if path==hub:
@@ -239,7 +239,7 @@ for slug,title,heading,lead,example,scenario,issue,tip,prompt,test,help_text,top
         <li><a href="/ai-tutoring/#topics">Compare all tutoring topics</a></li></ul></section>""")
 
 # The diagram is navigation, not a chart. Keep the public Record independent.
-records = 'https://nevadaprisonrecord.netlify.app/'
+records = 'https://jarretaorcutt.github.io/nevada-prison-record/'
 sections = [('People','people'),('Prisons','prisons'),('Deaths in custody','deaths-in-custody'),
             ('Money','money'),('Staff','staff'),('Parole','parole'),('Education','education'),
             ('Laws','laws'),('Board','board-of-prison-commissioners'),('Documents','documents'),('History','history')]
