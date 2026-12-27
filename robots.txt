@@ -8,3 +8,8 @@ Sitemap: https://jarretaorcutt.github.io/frostline608/sitemap.xml
 Sitemap: https://jarretaorcutt.github.io/danzig-and-pumpkin/sitemap.xml
 Sitemap: https://jarretaorcutt.github.io/bannerbreak/sitemap.xml
 Sitemap: https://jarretaorcutt.github.io/nevada-prison-record/sitemap.xml
+Sitemap: https://jarretaorcutt.github.io/photography/sitemap.xml
+Sitemap: https://jarretaorcutt.github.io/fair-hire-radar/sitemap.xml
+Sitemap: https://jarretaorcutt.github.io/hangar-five/sitemap.xml
+Sitemap: https://jarretaorcutt.github.io/driftwall/sitemap.xml
+Sitemap: https://jarretaorcutt.github.io/the-second-act/sitemap.xml
