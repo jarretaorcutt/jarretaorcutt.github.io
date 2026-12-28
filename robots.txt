@@ -13,3 +13,5 @@ Sitemap: https://jarretaorcutt.github.io/fair-hire-radar/sitemap.xml
 Sitemap: https://jarretaorcutt.github.io/hangar-five/sitemap.xml
 Sitemap: https://jarretaorcutt.github.io/driftwall/sitemap.xml
 Sitemap: https://jarretaorcutt.github.io/the-second-act/sitemap.xml
+Sitemap: https://jarretaorcutt.github.io/lost-reno/sitemap.xml
+Sitemap: https://jarretaorcutt.github.io/gulp-lagoon/sitemap.xml
