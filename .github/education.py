@@ -145,7 +145,7 @@ page(hub,'AI Classes in Reno, NV and Online | Jarret Orcutt',
      f"""<section><h2>Who teaches AI in Reno?</h2><p>I’m Jarret Orcutt. I teach through EPIC, the community education program at Truckee Meadows Community College. If you’re opening ChatGPT for the first time, start with <a href="/ai-tutoring/chatgpt-for-beginners/">a beginner exercise</a>. If you’ve used AI and want to build a reusable project, choose a group session below.</p><h2>{course}</h2><p>A six-hour TMCC EPIC class for people who have already used an AI tool and want to build a repeatable process. Both formats cover the same material. <a href="/{detail}">See what you’ll build and what to bring.</a></p></section>
 {dates}
 <div class="pair"><section><h2>Meet your instructor</h2><p>I’m Jarret Orcutt. At TMCC, I work with people moving from education into employment. I also build tools like <a href="https://jarretaorcutt.github.io/fair-hire-radar/">Fair Hire Radar</a>. My starting question in class is simple. Which part of your work takes longer than it should?</p>
-<p><a href="/cv/">Read my CV</a> · <a href="/projects/">Explore my projects</a></p>
+<p><a href="/about/">About me</a> · <a href="/projects/">Explore my projects</a></p>
 <p><a href="https://www.ccdaily.com/2024/05/riding-the-ai-tidal-wave/">Community College Daily</a> covered how I used AI to teach English at TMCC.</p></section>
 <section><h2>Practice before class</h2><p>Try turning rough notes into an action plan. See how a missing deadline can become an invented promise, then fix the instructions.</p>
 <p><a href="/ai-demos/">Try the workflow exercise</a></p>
@@ -216,7 +216,7 @@ page(private,'Private AI Tutoring and Consulting in Reno, NV | Jarret Orcutt',
 <output aria-live="polite" id="message">Hi Jarret, I’m interested in working one on one. Could we discuss my project, your availability and rates?</output>
 <div class="btns"><button class="btn dark" id="draft" hidden>Copy message</button><a class="btn hot" href="https://www.linkedin.com/in/jarret-orcutt/">Open my LinkedIn profile ↗</a></div><span id="copied" role="status"></span></section>
 <section><h2>Prefer a group class?</h2><p>I offer private tutoring and consulting independently. TMCC handles its own classes, tuition and registration.</p>
-<a href="/ai-classes/#dates">Compare the online and Reno classes at TMCC</a> · <a href="/projects/">Explore my projects</a> · <a href="/cv/">Read my CV</a></section>""")
+<a href="/ai-classes/#dates">Compare the online and Reno classes at TMCC</a> · <a href="/projects/">Explore my projects</a> · <a href="/about/">About me</a></section>""")
 
 for slug,title,heading,lead,example,scenario,issue,tip,prompt,test,help_text,topic,reference,reference_label,related in guides:
     adjacent=next(g[2] for g in guides if g[0]==related)
@@ -297,7 +297,7 @@ page(systems,'AI Systems, Automation and Policy Consulting in Reno | Jarret Orcu
 namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('',namespace)
 root=ET.Element('urlset',xmlns=namespace)
-for route in ['', 'about/', 'projects/', 'talks/', 'cv/',hub,detail,job,demo,private,systems,record,*guide_routes]:
+for route in ['', 'about/', 'projects/', 'talks/',hub,detail,job,demo,private,systems,record,*guide_routes]:
     assert Path(route+'index.html').exists()
     ET.SubElement(ET.SubElement(root,'url'),'loc').text=base+route
 ET.indent(root)
