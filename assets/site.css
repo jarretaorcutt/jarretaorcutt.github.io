@@ -258,3 +258,12 @@ a{color:#0b5563}
 .pcards .cover{aspect-ratio:1200/630}
 .pcards .cover:not(.type)::after{content:none}
 .pcards .feature .cover{align-self:center}
+
+/* project lanes */
+.lanes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lanes a{text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px}
+.lanes a:hover{background:rgba(255,255,255,.14)}
+.pcards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.pcards.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.pcards.small h3{font-size:1rem}.pcards.small p{font-size:.88rem}
+.pcards.small .links{font-size:.85rem}
