@@ -46,7 +46,7 @@
     "Run the test with the combined changes. Hold a key while pausing and try it again. A game that passes three separate checks can still move twice when you resume.",
     "I’ve had about 16 agents working at once. The useful part is deciding which jobs can run together, which need to wait and what I have to check myself. We can start with one branch, a playable preview and a release checklist.",
     "using Codex, Antigravity and GitHub for a multi-agent build",
-    "/projects/#learning-tools",
+    "/#hangar",
     "Explore my public games and training projects",
     "claude-code"
   ],
@@ -114,7 +114,7 @@
     "One supported version is “If funding comes through, the library plans to offer up to 20 seats.” Read it aloud. Keep the language you would actually use.",
     "We can build a source log, identify unsupported sentences and make a short editing checklist from examples of your own writing. Bring material you have permission to use.",
     "checking sources and editing a draft in my own voice",
-    "/projects/#research",
+    "/#aicjt",
     "Explore my AI and criminal justice news project",
     "gemini"
   ],
@@ -131,7 +131,7 @@
     "Run the wrong choice twice. Can you retry? Can you finish with a keyboard? Change the question and check that the old explanation disappears. Write down failures before you add features.",
     "I can help you turn a rough idea into a project brief, direct an AI coding tool, read an error and test the result. We can work toward a small demo you can explain and keep improving.",
     "turning a project idea into a prototype",
-    "/projects/#learning-tools",
+    "/#hangar",
     "Try the learning tools and games I’ve built",
     "codex-antigravity-github"
   ],

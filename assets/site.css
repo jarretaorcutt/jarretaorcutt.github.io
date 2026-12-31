@@ -267,3 +267,22 @@ a{color:#0b5563}
 .pcards.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
 .pcards.small h3{font-size:1rem}.pcards.small p{font-size:.88rem}
 .pcards.small .links{font-size:.85rem}
+
+/* v6 (2026-12-31): one look with the new home page: white, ink, Archivo, square corners */
+:root{color-scheme:light;--bg:#fff;--soft:#eef2f4;--ink:#14181b;--muted:#4b565c;--line:#cfd5d8;--brand:#14181b;--brand2:#14181b;--link:#1c4fd6;--hot:#1c4fd6;--card:#fff}
+body,h1,h2,h3,h4,button,input,textarea,.top .name,.tile .cap b,.pillar b,.pillar .pl,.roles b,.bio h3 small,.copy,.feat b,.tcard .cover.type .k,.tcard .cover.type .h,.tcard .cover.type .d{font-family:Archivo,"Segoe UI",sans-serif}
+body{font-size:16.5px;line-height:1.5}h1,h2,.head h2{font-stretch:114%;letter-spacing:-.02em}
+.band{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}.band a{color:inherit}
+.band>.in:has(>.top){max-width:none;padding:0}.top{padding:14px 28px;border-bottom:1px solid var(--line);gap:8px 28px}.band .in>:not(.top){max-width:1120px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px}
+.top .name{font-size:26px;font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1.1}.top nav{gap:0 24px;margin:0;width:auto}.top nav a,.learn .top nav a{padding:0;border-radius:0;font-size:16px;opacity:1;min-height:40px;display:inline-flex;align-items:center}.top nav a:hover,.top nav a[aria-current]{background:none;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.pagehead p{opacity:1}.learn .intro .label,.learn .label{color:var(--muted);text-transform:none;letter-spacing:0;font-size:1rem;font-weight:600}
+.btn{border-color:var(--ink);color:var(--ink)}.btn.hot,.learn .slot .btn{background:var(--ink);border-color:var(--ink);color:#fff}.band a.btn.hot{color:#fff}
+.btn,.card,.tcard,.tile,.talks .tile,.pillars,.bio,.copy,.learn .tint,.topics a,.strands,.cv .toc a,.tcard .cover.type .d{border-radius:0}.tcard:hover,a.card:hover,.hero .tile:hover{transform:none;box-shadow:none}
+.tile .play::after,.tcard .pb::after{border-left-color:#fff}.tcard .cover.type{background:#1c2f5c}.tcard .cover.type::before{display:none}.tcard .cover.type .k,.tcard .cover.type .h{text-transform:none;letter-spacing:-.01em}.tcard .cover.type .d{text-transform:none;letter-spacing:0;font-size:.85rem}
+.ncard{border-left-width:1px!important;border-left-color:var(--line)!important}
+.pillars{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;box-shadow:none}.prose>#roles{max-width:none}.pillar{padding:20px 24px}.pillar .pl{text-transform:none;letter-spacing:0;font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:14px}.pillar b{font-size:1.02rem}.pillar span{font-size:.97rem}
+footer p{opacity:1}
+@media(max-width:900px){.top{padding:14px 16px}.top nav{gap:0 18px}}@media(max-width:820px){.pillars{grid-template-columns:minmax(0,1fr)}}
+body.learn .intro .label,body.learn .label,body.learn .tint .label{color:var(--muted);text-transform:none;letter-spacing:0;font-size:1rem;font-weight:600}
+body.learn .tint,body .topics a,body .strands{border-radius:0}body.learn .top nav a{padding:0}
+#workshops{padding-top:44px!important}
